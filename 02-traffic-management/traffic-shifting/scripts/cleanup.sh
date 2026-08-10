@@ -27,7 +27,7 @@ cleanup_resources() {
     kubectl delete -f manifests/istio/virtual-services/virtual-service-0-100.yaml --ignore-not-found=true
     
     # Delete configuration maps
-    kubectl delete -f manifests/base/configmap.yaml --ignore-not-found=true
+    
     
     # Delete test pods
     kubectl delete pod traffic-test --ignore-not-found=true

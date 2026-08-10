@@ -24,7 +24,7 @@ cleanup_resources() {
     kubectl delete -f manifests/istio/destination-rule.yaml --ignore-not-found=true
     kubectl delete -f manifests/istio/virtual-service-header-routing.yaml --ignore-not-found=true
     
-    kubectl delete -f manifests/base/configmap.yaml --ignore-not-found=true
+    
     kubectl delete secret tmdb-api-key -n "$NAMESPACE" --ignore-not-found=true
     
     kubectl delete namespace "$NAMESPACE" --ignore-not-found=true

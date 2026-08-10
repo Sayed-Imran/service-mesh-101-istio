@@ -270,7 +270,7 @@ cleanup() {
     kubectl delete -f manifests/base/service.yaml --ignore-not-found=true
     kubectl delete -f manifests/istio/gateway.yaml --ignore-not-found=true
     kubectl delete -f manifests/istio/destination-rule.yaml --ignore-not-found=true
-    kubectl delete -f manifests/base/configmap.yaml --ignore-not-found=true
+    
     kubectl delete -f manifests/istio/virtual-services/virtual-service-100-0.yaml --ignore-not-found=true
     kubectl delete -f manifests/istio/virtual-services/virtual-service-80-20.yaml --ignore-not-found=true
     kubectl delete -f manifests/istio/virtual-services/virtual-service-50-50.yaml --ignore-not-found=true

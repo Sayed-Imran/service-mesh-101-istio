@@ -23,7 +23,7 @@ cleanup_resources() {
     kubectl delete -f manifests/base/frontend.yaml --ignore-not-found=true
     kubectl delete -f manifests/base/deployment-v1.yaml --ignore-not-found=true
     kubectl delete -f manifests/base/service.yaml --ignore-not-found=true
-    kubectl delete -f manifests/base/configmap.yaml --ignore-not-found=true
+    
     
     kubectl delete secret tmdb-api-key -n "$NAMESPACE" --ignore-not-found=true
     kubectl delete namespace "$NAMESPACE" --ignore-not-found=true
