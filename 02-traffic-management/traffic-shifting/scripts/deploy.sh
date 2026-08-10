@@ -123,7 +123,7 @@ deploy_resources() {
     kubectl apply -f manifests/istio/destination-rule.yaml
     
     echo "📦 Deploying configuration maps..."
-    kubectl apply -f manifests/base/configmap.yaml
+    
     
     echo "📦 Setting initial traffic to 100% V1..."
     kubectl apply -f manifests/istio/virtual-services/virtual-service-100-0.yaml

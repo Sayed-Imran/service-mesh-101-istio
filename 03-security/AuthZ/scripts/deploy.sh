@@ -112,7 +112,7 @@ deploy_resources() {
     kubectl apply -f manifests/istio/authz-policy.yaml
     
     echo "📦 Deploying configuration maps..."
-    kubectl apply -f manifests/base/configmap.yaml
+    
     
     echo "⏳ Waiting for deployments to be ready..."
     kubectl wait --for=condition=available --timeout=300s deployment/ext-auth-server -n "$NAMESPACE" || echo "⚠️ ext-auth-server timeout"

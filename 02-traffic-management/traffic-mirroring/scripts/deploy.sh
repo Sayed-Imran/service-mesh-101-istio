@@ -128,7 +128,7 @@ deploy_resources() {
     kubectl apply -f manifests/istio/destination-rule.yaml
     
     echo "📦 Deploying configuration maps..."
-    kubectl apply -f manifests/base/configmap.yaml
+    
     
     echo "📦 Setting up Traffic Mirroring (100% live to V1, 100% shadowed to V2)..."
     kubectl apply -f manifests/istio/virtual-service-mirror.yaml
