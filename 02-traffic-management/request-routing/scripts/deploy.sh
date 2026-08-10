@@ -127,8 +127,6 @@ deploy_resources() {
     kubectl apply -f manifests/istio/gateway.yaml
     kubectl apply -f manifests/istio/destination-rule.yaml
     
-    echo "📦 Deploying configuration maps..."
-    kubectl apply -f manifests/base/configmap.yaml
     
     echo "📦 Setting up Header-Based Request Routing..."
     kubectl apply -f manifests/istio/virtual-service-header-routing.yaml
