@@ -1,0 +1,48 @@
+---
+# BUG 1: VirtualService references a gateway that doesn't exist
+# BUG 2: Destination host uses wrong service name
+# BUG 3: Destination port number is incorrect
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: broken-routes
+  namespace: simple-buy
+spec:
+  hosts:
+    - "*"
+  gateways:
+    # BUG: Gateway name doesn't match the actual gateway resource
+    - non-existent-gateway
+  http:
+    # Auth Service Routes
+    - match:
+        - uri:
+            prefix: /api/auth/
+      route:
+        - destination:
+            # BUG: Wrong host — should be auth.simple-buy.svc.cluster.local
+            host: authentication.simple-buy.svc.cluster.local
+            port:
+              # BUG: Wrong port — auth service runs on 8081, not 8080
+              number: 8080
+
+    # Product Service Routes
+    - match:
+        - uri:
+            prefix: /api/products
+      route:
+        - destination:
+            # BUG: Missing .svc.cluster.local suffix (though this often works, it can cause issues)
+            host: product-service.simple-buy
+            port:
+              number: 8082
+
+    # Frontend — catch-all
+    - match:
+        - uri:
+            prefix: /
+      route:
+        - destination:
+            host: frontend.simple-buy.svc.cluster.local
+            port:
+              number: 3000

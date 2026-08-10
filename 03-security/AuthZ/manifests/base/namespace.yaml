@@ -1,0 +1,7 @@
+# Namespace configuration for External Authorization (AuthZ) demo
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: authz-demo
+  labels:
+    istio-injection: enabled

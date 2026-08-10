@@ -1,0 +1,31 @@
+---
+# Deploy a test pod WITHOUT sidecar injection to simulate a non-mesh service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: non-mesh-client
+  namespace: simple-buy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: non-mesh-client
+  template:
+    metadata:
+      labels:
+        app: non-mesh-client
+      annotations:
+        # Explicitly disable sidecar injection
+        sidecar.istio.io/inject: "false"
+    spec:
+      containers:
+        - name: curl
+          image: curlimages/curl:latest
+          command: ["sleep", "3600"]
+          resources:
+            requests:
+              memory: "32Mi"
+              cpu: "25m"
+            limits:
+              memory: "64Mi"
+              cpu: "50m"

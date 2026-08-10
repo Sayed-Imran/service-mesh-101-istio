@@ -1,0 +1,10 @@
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: movie-backend
+  namespace: mtls-demo
+spec:
+  host: movie-backend
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL

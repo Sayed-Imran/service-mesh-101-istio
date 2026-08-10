@@ -1,0 +1,27 @@
+---
+# FIX Option 1: Use PERMISSIVE mode to allow both mTLS and plaintext traffic
+# This is the recommended approach during migration or when non-mesh services exist
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: strict-mtls
+  namespace: simple-buy
+spec:
+  mtls:
+    mode: PERMISSIVE
+---
+# FIX Option 2 (alternative): Keep STRICT but add port-level exception
+# Uncomment the below if you need STRICT mode globally but want to allow
+# plaintext on specific ports
+#
+# apiVersion: security.istio.io/v1
+# kind: PeerAuthentication
+# metadata:
+#   name: strict-mtls
+#   namespace: simple-buy
+# spec:
+#   mtls:
+#     mode: STRICT
+#   portLevelMtls:
+#     8082:
+#       mode: PERMISSIVE

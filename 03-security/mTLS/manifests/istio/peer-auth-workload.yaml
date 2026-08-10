@@ -1,0 +1,14 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: backend-strict-mtls
+  namespace: mtls-demo
+spec:
+  selector:
+    matchLabels:
+      app: movie-backend
+  mtls:
+    mode: STRICT
+  portLevelMtls:
+    8000:
+      mode: STRICT

@@ -1,0 +1,47 @@
+---
+# BUG 1: This DestinationRule enables mTLS via ISTIO_MUTUAL but the
+# PeerAuthentication in the namespace might be set to DISABLE.
+# The mismatch causes connection failures.
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: product-mtls-conflict
+  namespace: simple-buy
+spec:
+  host: product.simple-buy.svc.cluster.local
+  trafficPolicy:
+    tls:
+      # BUG: Forces mTLS on the client side, but if the server doesn't expect it
+      # or PeerAuthentication is DISABLE, connections will fail
+      mode: ISTIO_MUTUAL
+    connectionPool:
+      tcp:
+        maxConnections: 1
+      http:
+        h2UpgradePolicy: DEFAULT
+        http1MaxPendingRequests: 1
+        http2MaxRequests: 1
+    outlierDetection:
+      # BUG: Extremely aggressive outlier detection — will eject hosts
+      # after just 1 error within 1 second
+      consecutive5xxErrors: 1
+      interval: 1s
+      baseEjectionTime: 3m
+      maxEjectionPercent: 100
+---
+# BUG 2: Duplicate/conflicting DestinationRule for the same host
+# Istio does not merge DestinationRules — having two for the same host
+# causes unpredictable behavior
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: product-loadbalancer
+  namespace: simple-buy
+spec:
+  host: product.simple-buy.svc.cluster.local
+  trafficPolicy:
+    loadBalancer:
+      simple: ROUND_ROBIN
+    tls:
+      # Conflicts with the other DestinationRule's ISTIO_MUTUAL
+      mode: DISABLE

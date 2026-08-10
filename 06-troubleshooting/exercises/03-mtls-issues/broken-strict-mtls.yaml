@@ -1,0 +1,12 @@
+---
+# BUG: STRICT mTLS enforced namespace-wide, but we'll deploy a service
+# without a sidecar. Services without sidecars cannot perform mTLS
+# handshakes, so all traffic TO those services will fail.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: strict-mtls
+  namespace: simple-buy
+spec:
+  mtls:
+    mode: STRICT

@@ -1,0 +1,7 @@
+# Namespace configuration for traffic mirroring demo
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: traffic-mirroring-demo
+  labels:
+    istio-injection: enabled

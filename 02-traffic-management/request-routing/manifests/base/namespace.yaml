@@ -1,0 +1,7 @@
+# Namespace configuration for request routing demo
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: request-routing-demo
+  labels:
+    istio-injection: enabled

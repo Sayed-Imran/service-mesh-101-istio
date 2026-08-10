@@ -1,0 +1,28 @@
+---
+# FIX: Single consolidated DestinationRule for the product service
+# - Removed the duplicate DestinationRule
+# - Fixed connection pool settings to reasonable values
+# - Fixed outlier detection to be less aggressive
+# - Set TLS mode to match PeerAuthentication settings
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: product-destinationrule
+  namespace: simple-buy
+spec:
+  host: product.simple-buy.svc.cluster.local
+  trafficPolicy:
+    loadBalancer:
+      simple: ROUND_ROBIN
+    connectionPool:
+      tcp:
+        maxConnections: 100
+      http:
+        h2UpgradePolicy: DEFAULT
+        http1MaxPendingRequests: 100
+        http2MaxRequests: 100
+    outlierDetection:
+      consecutive5xxErrors: 5
+      interval: 30s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 50

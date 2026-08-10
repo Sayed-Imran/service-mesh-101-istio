@@ -1,0 +1,34 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: movie-backend
+  namespace: request-routing-demo
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - istio-gateway
+  http:
+    # 1. Match header x-user: beta -> Route to V2 (Hollywood)
+    - match:
+        - uri:
+            prefix: /api/
+          headers:
+            x-user:
+              exact: beta
+      rewrite:
+        uri: /
+      route:
+        - destination:
+            host: movie-backend
+            subset: v2
+    # 2. Default route for all other /api/ traffic -> Route to V1 (Bollywood)
+    - match:
+        - uri:
+            prefix: /api/
+      rewrite:
+        uri: /
+      route:
+        - destination:
+            host: movie-backend
+            subset: v1

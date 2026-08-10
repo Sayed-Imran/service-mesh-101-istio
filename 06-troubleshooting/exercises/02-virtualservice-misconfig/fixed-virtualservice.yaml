@@ -1,0 +1,45 @@
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: broken-routes
+  namespace: simple-buy
+spec:
+  hosts:
+    - "*"
+  gateways:
+    # FIX: Use the correct gateway name that matches the Gateway resource
+    - simple-buy-gateway
+  http:
+    # Auth Service Routes
+    - match:
+        - uri:
+            prefix: /api/auth/
+      route:
+        - destination:
+            # FIX: Correct service host name
+            host: auth.simple-buy.svc.cluster.local
+            port:
+              # FIX: Correct port
+              number: 8081
+
+    # Product Service Routes
+    - match:
+        - uri:
+            prefix: /api/products
+      route:
+        - destination:
+            # FIX: Correct service name with full FQDN
+            host: product.simple-buy.svc.cluster.local
+            port:
+              number: 8082
+
+    # Frontend — catch-all
+    - match:
+        - uri:
+            prefix: /
+      route:
+        - destination:
+            host: frontend.simple-buy.svc.cluster.local
+            port:
+              number: 3000

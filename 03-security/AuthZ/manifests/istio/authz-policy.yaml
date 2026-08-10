@@ -1,0 +1,16 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: ext-authz-policy
+  namespace: authz-demo
+spec:
+  selector:
+    matchLabels:
+      app: movie-backend
+  action: CUSTOM
+  provider:
+    name: ext-authz
+  rules:
+    - to:
+        - operation:
+            paths: ["/*", "/"]
